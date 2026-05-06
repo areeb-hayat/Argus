@@ -1,0 +1,39 @@
+{
+  "source_rows": 3351,
+  "included_rows": 2951,
+  "excluded_rows": 400,
+  "excluded_by_reason": {
+    "no_assignable_employee_and_not_bucket_eligible": 71,
+    "ignored_assignee_taha_or_ahmad": 329
+  },
+  "status_counts": {
+    "RESOLVED": 2857,
+    "PENDING": 94
+  },
+  "assignment_counts": {
+    "TOUHEED.ERP": 912,
+    "KHALOOD": 387,
+    "SAQLAIN.ERP": 415,
+    "MARSAD.ERP": 375,
+    "Muhammad Qasim": 774,
+    "UZAIR.ERP": 6,
+    "WAQAS.IT": 81,
+    "AREEB.ERP": 1
+  },
+  "assignment_method_counts": {
+    "direct_employee_match": 2891,
+    "bucketed_2026_unassigned": 60
+  },
+  "issue_type_counts": {
+    "Website/Networking/Internet": 371,
+    "Form Error": 1260,
+    "Inventory Management": 109,
+    "Connectivity Issue": 114,
+    "Order Management": 66,
+    "General Inquiry": 358,
+    "New Developement": 113,
+    "Application Setup": 345,
+    "User Creation": 42,
+    "Maintaince Request": 173
+  }
+}

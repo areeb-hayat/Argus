@@ -1,0 +1,84 @@
+/* argus/app/globals.css */
+@import "tailwindcss";
+
+:root {
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+}
+
+body {
+  font-family: var(--font-body);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+/* Argus scanline overlay for atmosphere */
+.argus-scanlines::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.015) 2px,
+    rgba(0, 0, 0, 0.015) 4px
+  );
+  pointer-events: none;
+  z-index: 9998;
+}
+
+/* Status row color utilities */
+.row-pending { background: rgba(255, 152, 0, 0.06); }
+.row-in_progress { background: rgba(33, 150, 243, 0.06); }
+.row-blocked { background: rgba(244, 67, 54, 0.08); }
+.row-resolved { background: rgba(76, 175, 80, 0.06); }
+.row-closed { background: rgba(158, 158, 158, 0.06); }
+
+/* Health badge pulse */
+@keyframes healthPulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 currentColor; }
+  50% { opacity: 0.85; box-shadow: 0 0 0 4px transparent; }
+}
+.health-pulse { animation: healthPulse 2s ease-in-out infinite; }
+
+/* Donut chart animation */
+@keyframes donutDraw {
+  from { stroke-dashoffset: 314; }
+}
+.donut-segment { animation: donutDraw 1s ease-out forwards; }
+
+/* Slide-in from right for sidebar */
+@keyframes slideInRight {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+.slide-in-right { animation: slideInRight 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
+
+/* Fade-up for cards */
+@keyframes fadeUp {
+  from { transform: translateY(12px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.fade-up { animation: fadeUp 0.4s ease-out forwards; }
+.fade-up-1 { animation-delay: 0.05s; opacity: 0; }
+.fade-up-2 { animation-delay: 0.1s; opacity: 0; }
+.fade-up-3 { animation-delay: 0.15s; opacity: 0; }
+.fade-up-4 { animation-delay: 0.2s; opacity: 0; }
+
+/* Timeline connector line */
+.timeline-item:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: 11px;
+  top: 24px;
+  bottom: -8px;
+  width: 2px;
+  background: linear-gradient(to bottom, rgba(100, 181, 246, 0.4), transparent);
+}
