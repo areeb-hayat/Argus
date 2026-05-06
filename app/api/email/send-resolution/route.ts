@@ -155,7 +155,7 @@ export async function POST(req: NextRequest) {
       if (apexAttachments.length > 0) {
         // Download binaries in parallel, drop any that fail
         const downloaded = await Promise.all(
-          apexAttachments.map(async (a) => {
+          apexAttachments.map(async (a): Promise<MailAttachment | null> => {
             const buffer = await downloadAttachment(a.attachment_id);
             if (!buffer) return null;
             return {
@@ -166,9 +166,8 @@ export async function POST(req: NextRequest) {
           }),
         );
 
-        nodemailerAttachments = downloaded.filter(
-          (d): d is MailAttachment => d !== null,
-        );
+        // Cast is safe: we immediately filter out nulls
+        nodemailerAttachments = downloaded.filter(Boolean) as MailAttachment[];
 
         // Names for the in-email list (only those successfully downloaded)
         attachmentNames = nodemailerAttachments.map((a) => a.filename);

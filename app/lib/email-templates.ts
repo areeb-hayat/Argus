@@ -10,7 +10,7 @@ export interface TicketEmailData {
   priority: string;
   status: string;
   description: string;
-  createdOn: string;
+  createdOn?: string;
   slaDeadline: string;
   assigneeName: string;
   assigneeEmail: string;

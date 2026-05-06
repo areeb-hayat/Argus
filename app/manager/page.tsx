@@ -48,7 +48,7 @@ function filterTasksByDate(tasks: ProjectTask[], df: DateFilter): ProjectTask[] 
   const month = now.getMonth();
   return tasks.filter(t => {
     const raw = t.start_date || t.timeline || t.updated_timeline;
-    if (!raw) return df === 'all_time';
+    if (!raw) return false;
     const d = new Date(raw);
     if (df === 'this_year')  return d.getFullYear() === year;
     if (df === 'this_month') return d.getFullYear() === year && d.getMonth() === month;
@@ -275,7 +275,7 @@ export default function ManagerPage() {
   const [activeStatFilter, setActiveStatFilter]  = useState<string | null>(null);
   const [showCreateSprint, setShowCreateSprint]  = useState(false);
 
-  const fetchAllRef = useRef<() => Promise<void>>();
+  const fetchAllRef = useRef<(() => Promise<void>) | undefined>(undefined);
 
   // ── Auth guard ───────────────────────────────────────────────────────────
   useEffect(() => {
