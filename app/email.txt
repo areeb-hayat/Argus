@@ -1,0 +1,292 @@
+TEXT
+"PROCEDURE PROC_SERVICE_REQUEST(P_REQUEST_ID NUMBER) IS
+"
+"
+"
+"  V_POC_CREATED_BY    VARCHAR2(500);
+"
+"  V_APPROVAL_TRACKING VARCHAR2(500);
+"
+"  V_USR_NAME          VARCHAR2(500);
+"
+"  V_USR_EMAIL         VARCHAR2(500);
+"
+"  V_USR_HEAD          VARCHAR2(500);
+"
+"  V_USR_HEAD_EMAIL    VARCHAR2(500);
+"
+"  V_SUBMIT_USR_NAME   VARCHAR2(500);
+"
+"  V_SUBMIT_USR_EMAIL  VARCHAR2(500);
+"
+"  V_USR_SUBMIT        VARCHAR2(500);
+"
+"  V_HTML_BODY        VARCHAR2(4000);
+"
+"  V_COPYRIGHTS       NVARCHAR2(10) :=  UNISTR('\00A9');
+"
+"
+"
+"BEGIN
+"
+"
+"
+"  SELECT CREATED_BY VALUE, TICKET_NO
+"
+"    INTO V_POC_CREATED_BY, V_APPROVAL_TRACKING
+"
+"    FROM ERP_SERVICE_REQUEST 
+"
+"   WHERE  REQUEST_ID = P_REQUEST_ID;
+"
+"
+"
+" -- SELECT B.MANAGER
+"
+"  --  INTO V_USR_HEAD
+"
+"  --  FROM IX_APP_APPROVAL_HIERARCHY_V B
+"
+"  -- WHERE B.EMP = V_POC_CREATED_BY;
+"
+"
+"
+"  SELECT FIRST_NAME || CASE
+"
+"           WHEN LAST_NAME IS NOT NULL THEN
+"
+"            ' ' || LAST_NAME
+"
+"         END USR_NAME,
+"
+"         EMAIL
+"
+"    INTO V_USR_NAME, V_USR_EMAIL
+"
+"    FROM APEX_WORKSPACE_APEX_USERS
+"
+"   WHERE WORKSPACE_NAME = 'WS_APPAREL'
+"
+"     AND USER_NAME = V_POC_CREATED_BY;
+"
+"
+"
+"	--   SELECT EMAIL
+"
+"	--     INTO V_USR_HEAD_EMAIL
+"
+"	--     FROM APEX_WORKSPACE_APEX_USERS
+"
+"	--    WHERE WORKSPACE_NAME = 'WS_APPAREL'
+"
+"	--      AND USER_NAME = V_USR_HEAD;
+"
+"
+"
+"	--   SELECT FIRST_NAME || CASE
+"
+"	--            WHEN LAST_NAME IS NOT NULL THEN
+"
+"	--             ' ' || LAST_NAME
+"
+"	--          END USR_NAME,
+"
+"	--          EMAIL
+"
+"	--     INTO V_SUBMIT_USR_NAME, V_SUBMIT_USR_EMAIL
+"
+"	--     FROM APEX_WORKSPACE_APEX_USERS
+"
+"	--    WHERE WORKSPACE_NAME = 'WS_APPAREL'
+"
+"	--      AND USER_NAME = V_USR_SUBMIT;
+"
+"
+"
+"
+"
+"
+"
+"   V_HTML_BODY := '
+"
+"    <!DOCTYPE html>
+"
+"    <html lang=""en"">
+"
+"    <head>
+"
+"        <meta charset=""UTF-8"">
+"
+"        <meta name=""viewport"" content=""width=device-width, initial-scale=1.0"">
+"
+"        <style>
+"
+"            body {
+"
+"                font-family: Arial, sans-serif;
+"
+"                background-color: #f4f4f4;
+"
+"                margin: 0;
+"
+"                padding: 0;
+"
+"            }
+"
+"            .container {
+"
+"                width: 80%;
+"
+"                margin: auto;
+"
+"                background-color: #ffffff;
+"
+"                padding: 20px;
+"
+"                box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+"
+"            }
+"
+"            h1, h2 {
+"
+"                text-align: center;
+"
+"                color: #333333;
+"
+"            }
+"
+"            table {
+"
+"                width: 100%;
+"
+"                border-collapse: collapse;
+"
+"                margin: 20px 0;
+"
+"            }
+"
+"            th, td {
+"
+"                border: 1px solid #dddddd;
+"
+"                padding: 8px;
+"
+"                text-align: left;
+"
+"            }
+"
+"            th {
+"
+"                background-color: #f2f2f2;
+"
+"            }
+"
+"            tr:nth-child(even) {
+"
+"                background-color: #f9f9f9;
+"
+"            }
+"
+"        </style>
+"
+"    </head>
+"
+"    <body>
+"
+"    <p>Dear '|| 'ERP Team' ||',</p>
+"
+"    <p>It is to inform you that '|| V_USR_NAME ||' has submitted issue associated with SR number '|| V_APPROVAL_TRACKING ||'.</p>
+"
+"    <p><a href=""http://125.209.71.28:7003/ords/r/ws_apparel/apparel/login"">Click here for MG Apparel Application.</a></p>
+"
+"        <div class=""container"">
+"
+"            <h2>SR NOTIFICATION</h2>
+"
+"            <table>
+"
+"                <tr>
+"
+"                    <th>SR Number</th>
+"
+"                    <th>Department</th>
+"
+"                    <th>Issue Type</th>
+"
+"                </tr>';
+"
+"
+"
+"    FOR rec IN (SELECT TICKET_NO,
+"
+"      DEPARTMENT,
+"
+"      TYPE 
+"
+"  from ERP_SERVICE_REQUEST
+"
+"  where  REQUEST_ID = P_REQUEST_ID) LOOP
+"
+"        V_HTML_BODY := V_HTML_BODY || '
+"
+"                <tr>
+"
+"                    <td>' || rec.TICKET_NO || '</td>
+"
+"                    <td>' || rec.DEPARTMENT || '</td>
+"
+"                    <td>' || rec.TYPE || '</td>
+"
+"                </tr>';
+"
+"    END LOOP;
+"
+"
+"
+"    V_HTML_BODY := V_HTML_BODY || '
+"
+"            </table>
+"
+"        </div>
+"
+"                            <p>We appreciate your prompt response to this matter.</p>
+"
+"              <br>
+"
+"                            <p>Copyright &copy; 2024, All rights reserved Powered by MG Apparel.</p>
+"
+"                            <p>**********Do not reply this is a system generated email**********</p>
+"
+"              </br>
+"
+"    </body>
+"
+"    </html>';
+"
+"
+"
+"  BEGIN
+"
+"    -- CALL THE PROCEDURE
+"
+"    SEND_MAIL(P_TO        => 'ERPIT@mgapparel.onmicrosoft.com;muhammad.qasim@mgapparel.com;taha.rehman@mgapparel.com', --'khalood.it@mgapparel.com;Uzair.it@mgapparel.com',
+"
+"              P_CC        => V_USR_EMAIL,
+"
+"              P_BCC       => null,--'bilal.saleem@mahmoodgroup.com',--uzair.it@mgapparel.com;bilal.saleem@mahmoodgroup.com',
+"
+"              P_FROM      => 'Oracle Notification <app.notification@mahmoodgroup.com>',
+"
+"              P_SUBJECT   => 'ERP Issue SR Number :- ' ||V_APPROVAL_TRACKING,
+"
+"              P_TEXT_MSG  => V_HTML_BODY,
+"
+"              P_SMTP_HOST => '192.168.10.15',
+"
+"              P_SMTP_PORT => '25');
+"
+"  END;
+"
+"
+"
+END;
